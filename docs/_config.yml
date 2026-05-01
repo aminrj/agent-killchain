@@ -1,0 +1,30 @@
+# Jekyll configuration for GitHub Pages
+# Minimal setup — renders markdown files as a static site
+
+title: agent-killchain
+description: A public catalog of real agentic-AI incidents — each decomposed into the chain of single-component failures that composed the catastrophe.
+remote_theme: pages-themes/minimal@v0.2.0
+plugins:
+  - jekyll-remote-theme
+
+# Collections for organized content
+collections:
+  killchains:
+    output: true
+    sort_by: date
+
+# Markdown settings
+markdown: kramdown
+kramdown:
+  syntax_highlighter: rouge
+
+# Navigation
+nav_main:
+  - title: Home
+    url: /
+  - title: Methodology
+    url: /docs/methodology.html
+  - title: Catalog
+    url: /#catalog
+  - title: Contributing
+    url: /CONTRIBUTING.html
