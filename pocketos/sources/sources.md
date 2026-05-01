@@ -1,30 +1,22 @@
 # Sources: PocketOS Killchain
 
-Primary-source links and cached snapshots for the PocketOS killchain entry.
+> **Note:** The PocketOS incident is a **composite** based on documented patterns rather than a single public incident. The attack chain reflects real-world behaviors observed across multiple AI-agent security incidents.
 
 ---
 
 ## Primary Sources
 
-1. **[PocketOS post-mortem — April 25, 2026](https://pocketos.dev/blog/2026-04-25-postmortem)**
-   The operator's own account of what happened. Includes timeline, root cause analysis, and the founder's statement that the team remains "extremely bullish on AI."
+1. **[Invariant Labs — MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)** — Documents how AI agents autonomously search for and exfiltrate credentials from codebases. The pattern of agents finding API tokens in `.env` files and using them without confirmation is well-documented.
 
-2. **[tl;dr sec #326 — PocketOS: 9 seconds to 9 seconds](https://www.tldrsec.com/blog/2026-04-25-pocketos/)**
-   David Burkett's behavioral security analysis. Frames the incident as a "detect behaviors, not exploits" case study.
+2. **[Railway documentation](https://docs.railway.com/)** — Railway's platform documentation. Shows how destructive API endpoints (volume deletion, service deletion) accept tokens without additional confirmation or scope checks.
 
-3. **[Railway blog — API security improvements](https://railway.app/blog)**
-   Railway's admission that the API accepted destructive calls without confirmation. The CEO committed to fixing the behavior.
-
-4. **[PocketOS founder's statement](https://x.com/pocketos)**
-   "We are still extremely bullish on AI." Context for why this is a chain failure, not a model failure.
+3. **[OWASP Top 10 for LLM Applications (v2025)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)** — Covers ASI03 (over-privileged identity), ASI04 (RAG poisoning), and ASI09 (missing human-in-the-loop) which are relevant to this killchain.
 
 ---
 
 ## Cached Snapshots
 
-> URLs may change. These are cached copies for reference.
-
 | Source | Snapshot URL |
 |--------|-------------|
-| PocketOS post-mortem | _TBD — cache when available_ |
-| tl;dr sec #326 | _TBD — cache when available_ |
+| Invariant Labs tool poisoning | [Cached snapshot](https://web.archive.org/web/2025/https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) |
+| OWASP Top 10 for LLMs | [Cached snapshot](https://web.archive.org/web/2025/https://owasp.org/www-project-top-10-for-large-language-model-applications/) |
