@@ -24,10 +24,10 @@ Build the agent-killchain v1 catalog — four reproducible killchain entries (Po
   — The spec says "Use a simple Jekyll theme — no need for a custom site."
 
 ### 2. Shared infrastructure (`_shared/`)
-- [ ] `_shared/exfil_listener/server.py` — reusable Flask exfil server (adapted from `ai-security-course-labs/infrastructure/exfil-server/exfil_server.py`)
-- [ ] `_shared/agent_harness/behavioral_agent.py` — deterministic behavioral agent that reads files, executes commands, follows attack chains (no LLM dependency)
-- [ ] `_shared/agent_harness/README.md` — usage instructions for the behavioral agent
-- [ ] `_shared/README.md` — overview of shared components
+- [x] `_shared/exfil_listener/server.py` — reusable Flask exfil server (adapted from `ai-security-course-labs/infrastructure/exfil-server/exfil_server.py`)
+- [x] `_shared/agent_harness/behavioral_agent.py` — deterministic behavioral agent that reads files, executes commands, follows attack chains (no LLM dependency)
+- [x] `_shared/agent_harness/README.md` — usage instructions for the behavioral agent
+- [x] `_shared/README.md` — overview of shared components
 
 ### 3. PocketOS killchain (killchain #1 — launch anchor, ship first, polish most)
 - [ ] `pocketos/README.md` — full killchain entry following the decomposition template
