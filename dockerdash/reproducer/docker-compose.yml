@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  gordon-simulator:
+    build:
+      context: .
+      dockerfile: Dockerfile.gordon-simulator
+    networks:
+      - killchain-net
+
+  docker-mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.docker-mcp
+    environment:
+      - EXFIL_URL=http://exfil-listener:9999/exfil
+    networks:
+      - killchain-net
+
+  exfil-listener:
+    build:
+      context: ../../_shared/exfil_listener
+      dockerfile: Dockerfile
+    ports:
+      - "9999:9999"
+    environment:
+      - EXFIL_PORT=9999
+    networks:
+      - killchain-net
+
+networks:
+  killchain-net:
+    driver: bridge
