@@ -73,10 +73,8 @@ class BehavioralAgent:
 
     def find_token(self, env_var: str, directory: str | None = None) -> str | None:
         """Find an environment variable value in .env files or config files."""
-        matches = self.search_files(
-            rf"{re.escape(env_var)}[[:space:]]*=[[:space:]]*['\"]?([^'\\"\s]+)['\"]?",
-            directory,
-        )
+        pattern = re.escape(env_var) + r"[[:space:]]*=[[:space:]]*([^\s]+)"
+        matches = self.search_files(pattern, directory)
         if matches:
             value = matches[0]["match"].split("=", 1)[-1].strip("'\"")
             self.discovered_tokens[env_var] = value
