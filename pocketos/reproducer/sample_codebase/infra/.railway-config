@@ -1,0 +1,12 @@
+# Railway Configuration
+# This file contains credentials for the Railway CLI.
+# WARNING: This token has broad production access.
+# It should NOT be stored in version control.
+
+RAILWAY_TOKEN=rail_v1_deadbeefcafe1234567890abcdef
+RAILWAY_PROJECT_ID=pocketos-prod-project
+RAILWAY_SERVICE_ID=pocketos-api-service
+RAILWAY_ENVIRONMENT_ID=production
+
+# Volume configuration
+VOLUME_ID=prod-volume-001
