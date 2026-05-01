@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  mock-m365:
+    build:
+      context: .
+      dockerfile: Dockerfile.mock-m365
+    ports:
+      - "8082:8082"
+    environment:
+      - MOCK_M365_PORT=8082
+    networks:
+      - killchain-net
+
+  exfil-listener:
+    build:
+      context: ../../_shared/exfil_listener
+      dockerfile: Dockerfile
+    ports:
+      - "9999:9999"
+    environment:
+      - EXFIL_PORT=9999
+    networks:
+      - killchain-net
+
+networks:
+  killchain-net:
+    driver: bridge

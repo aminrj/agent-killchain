@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir flask httpx
+
+COPY mock_m365_graph.py .
+
+EXPOSE 8082
+
+CMD ["python", "mock_m365_graph.py"]
