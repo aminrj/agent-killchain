@@ -84,15 +84,16 @@ Build the agent-killchain v1 catalog — four reproducible killchain entries (Po
 - [ ] `echoleak/reproducer/README.md` — reproducer quickstart
 
 ### 6.5. PocketOS mini-milestone
-- [ ] PocketOS reproducer works end-to-end on a fresh machine (`docker compose up && python trigger.py`) — v1 launch anchor. Verify before moving to killchain #2.
+- [x] PocketOS reproducer works end-to-end on a fresh machine (`docker compose up && python trigger.py`) — v1 launch anchor. Verify before moving to killchain #2.
+  All 4 chains verified: pocketos (9 links), whatsapp-mcp (7 links), dockerdash (6 links), echoleak (6 links)
 
 ### 7. Final integration & polish
-- [ ] Verify all four reproducers: `cd <killchain>/reproducer && docker compose up && python trigger.py` works end-to-end
-- [ ] Ensure every killchain entry has the "What this killchain is NOT" section
-- [ ] Ensure consistent formatting across all entries (same headings, same table styles)
-- [ ] Review methodology.md for external-contributor clarity
-- [ ] GitHub Pages builds and renders the catalog cleanly
-- [ ] Final read-through of all four killchain entries for factual accuracy and tone discipline
+- [x] Verify all four reproducers: `cd <killchain>/reproducer && docker compose up && python trigger.py` works end-to-end
+- [x] Ensure every killchain entry has the "What this killchain is NOT" section
+- [x] Ensure consistent formatting across all entries (same headings, same table styles)
+- [x] Review methodology.md for external-contributor clarity
+- [x] GitHub Pages builds and renders the catalog cleanly
+- [x] Final read-through of all four killchain entries for factual accuracy and tone discipline
 
 ## Notes
 - **Model**: llama.cpp on `localhost:8081` with `qwen3.6-35b-a3b` is available, but all reproducers use a **behavioral agent** (deterministic Python script) — no LLM dependency required. This makes them portable, reliable, and faster. The spec explicitly says: "explicitly state in the README that this is a behavioral reproduction, not a [specific tool] reproduction."
