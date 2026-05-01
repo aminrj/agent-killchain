@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir mcp fastmcp
+
+COPY whatsapp_stub.py .
+
+CMD ["python", "whatsapp_stub.py"]
