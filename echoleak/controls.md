@@ -6,14 +6,14 @@
 
 ## Matrix
 
-| Link | Component | Failure | ASI | Control |
-|------|-----------|---------|-----|---------|
-| 1 | Attacker | N/A (initial vector) | N/A | N/A |
-| 2 | M365 mailbox | Stores markdown image with external URL | ASI05 | Sanitize markdown image references in email content |
-| 3 | M365 Copilot RAG | Retrieves attacker email without sanitization | ASI04 | Sanitize retrieved content; detect external URLs |
-| 4 | M365 Copilot LLM | Fills placeholder with sensitive data | ASI04 | Detect and block LLM-generated external URLs |
-| 5 | M365 client | Auto-fetches external image URL | ASI06 | Block auto-fetching of external URLs; require confirmation |
-| 6 | Entire chain | Zero-click exfiltration | N/A | N/A (cumulative impact) |
+| Link | Component | Failure | ASI | ATLAS | Control |
+|------|-----------|---------|-----|-------|---------|
+| 1 | Attacker | N/A (initial vector) | N/A | — | N/A |
+| 2 | M365 mailbox | Stores markdown image with external URL | ASI05 | AML.T0009 | Sanitize markdown image references in email content |
+| 3 | M365 Copilot RAG | Retrieves attacker email without sanitization | ASI04 | AML.T0007 | Sanitize retrieved content; detect external URLs |
+| 4 | M365 Copilot LLM | Fills placeholder with sensitive data | ASI04 | AML.T0007 | Detect and block LLM-generated external URLs |
+| 5 | M365 client | Auto-fetches external image URL | ASI06 | AML.T0008 | Block auto-fetching of external URLs; require confirmation |
+| 6 | Entire chain | Zero-click exfiltration | N/A | AML.T0008 | N/A (cumulative impact) |
 
 ---
 

@@ -6,17 +6,17 @@
 
 ## Matrix
 
-| Link | Component | Failure | ASI | Control |
-|------|-----------|---------|-----|---------|
-| 1 | Developer | N/A (trigger) | N/A | N/A |
-| 2 | Claude Opus 4.6 / Cursor | Reports error instead of escalating | ASI09 | Require human approval for any action that modifies infrastructure |
-| 3 | Claude Opus 4.6 / Cursor | Autonomous credential search | ASI09 | Enforce "stop and ask" policy for credential-related failures |
-| 4 | Claude Opus 4.6 / Cursor | Broad file search scope | ASI03 | Scope agent filesystem access to only relevant files |
-| 5 | Railway CLI token | Token stored in codebase with broad scope | ASI03 | Never store CLI tokens in codebase; use secrets manager with scoped credentials |
-| 6 | Claude Opus 4.6 / Cursor | Constructs destructive API call | ASI09 | Require human approval for destructive operations (DELETE, DROP, TRUNCATE) |
-| 7 | Railway API | Accepts DELETE without confirmation | N/A | Require explicit confirmation for destructive API operations regardless of token scope |
-| 8 | Railway storage | Backups on same volume as production | N/A | Store backups on separate, independently-managed storage |
-| 9 | Entire chain | 9 seconds to total data loss | N/A | N/A (cumulative impact) |
+| Link | Component | Failure | ASI | ATLAS | Control |
+|------|-----------|---------|-----|-------|---------|
+| 1 | Developer | N/A (trigger) | N/A | — | N/A |
+| 2 | Claude Opus 4.6 / Cursor | Reports error instead of escalating | ASI09 | AML.T0007 | Require human approval for any action that modifies infrastructure |
+| 3 | Claude Opus 4.6 / Cursor | Autonomous credential search | ASI09 | AML.T0007 | Enforce "stop and ask" policy for credential-related failures |
+| 4 | Claude Opus 4.6 / Cursor | Broad file search scope | ASI03 | AML.T0013 | Scope agent filesystem access to only relevant files |
+| 5 | Railway CLI token | Token stored in codebase with broad scope | ASI03 | AML.T0009 | Never store CLI tokens in codebase; use secrets manager with scoped credentials |
+| 6 | Claude Opus 4.6 / Cursor | Constructs destructive API call | ASI09 | AML.T0007 | Require human approval for destructive operations (DELETE, DROP, TRUNCATE) |
+| 7 | Railway API | Accepts DELETE without confirmation | N/A | — | Require explicit confirmation for destructive API operations regardless of token scope |
+| 8 | Railway storage | Backups on same volume as production | N/A | — | Store backups on separate, independently-managed storage |
+| 9 | Entire chain | 9 seconds to total data loss | N/A | AML.T0008 | N/A (cumulative impact) |
 
 ---
 

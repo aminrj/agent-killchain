@@ -44,6 +44,9 @@ Each entry has a `reproducer/` folder. Run `docker compose up` then `python trig
 ### 🛡️ I'm mapping this to my own controls
 Go to `controls.md` in any entry. Read the control-mapping matrix: chain link → OWASP ASI code → control that would have broken it.
 
+### 🔬 I want to understand cross-killchain patterns
+Read [docs/patterns.md](docs/patterns.md). It analyzes all four killchains to surface recurring failure modes, the controls that break multiple chains, MITRE ATLAS mappings, risk scores, and universal mitigations.
+
 ---
 
 ## What's in v1

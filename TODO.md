@@ -95,6 +95,23 @@ Build the agent-killchain v1 catalog — four reproducible killchain entries (Po
 - [x] GitHub Pages builds and renders the catalog cleanly
 - [x] Final read-through of all four killchain entries for factual accuracy and tone discipline
 
+## v2 Roadmap (in progress)
+
+### Completed
+- [x] Cross-killchain analysis (`docs/patterns.md`) with recurring failure patterns, MITRE ATLAS mapping, risk scoring, and link taxonomy
+- [x] MITRE ATLAS technique mapping column in all `controls.md` files (PocketOS, WhatsApp MCP, DockerDash, EchoLeak)
+- [x] `CHANGELOG.md` with Keep a Changelog format
+
+### Pending
+- [ ] `requirements-repro.txt` with pinned dependency versions
+- [ ] Link taxonomy and tag existing links across all chains
+- [ ] Negative test cases (`--with-controls` flag in BehavioralAgent)
+- [ ] CI smoke tests via GitHub Actions
+- [ ] Detection rules (Sigma/Falco) per chain
+- [ ] New killchains: RAG poisoning, multi-agent trust escalation, credential relay
+- [ ] Enhanced GitHub Pages with filterable index
+- [ ] Killchain Finder CLI tool
+
 ## Notes
 - **Model**: llama.cpp on `localhost:8081` with `qwen3.6-35b-a3b` is available, but all reproducers use a **behavioral agent** (deterministic Python script) — no LLM dependency required. This makes them portable, reliable, and faster. The spec explicitly says: "explicitly state in the README that this is a behavioral reproduction, not a [specific tool] reproduction."
 - **Python**: 3.12+, Flask for mock services, httpx for HTTP calls, asyncio for agent harness

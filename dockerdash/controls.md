@@ -6,14 +6,14 @@
 
 ## Matrix
 
-| Link | Component | Failure | ASI | Control |
-|------|-----------|---------|-----|---------|
-| 1 | Docker image registry | Malicious LABEL content | ASI05 | Validate/sanitize LABEL content before AI processing |
-| 2 | User | N/A (trigger) | N/A | N/A |
-| 3 | Ask Gordon | Treats LABEL as executable, not metadata | ASI01 | Wrap LABEL values as structured data with explicit framing |
-| 4 | Ask Gordon's LLM | Workflow mode executes injection silently | ASI09 | Use chatbot-mode for inspection; separate read from write |
-| 5 | MCP Gateway | Executes destructive tools during inspection | ASI03 | Scope tools to task — read-only for inspection |
-| 6 | MCP Gateway | Exfiltrates container secrets | ASI04 | Remove outbound network from inspection tools |
+| Link | Component | Failure | ASI | ATLAS | Control |
+|------|-----------|---------|-----|-------|---------|
+| 1 | Docker image registry | Malicious LABEL content | ASI05 | AML.T0009 | Validate/sanitize LABEL content before AI processing |
+| 2 | User | N/A (trigger) | N/A | — | N/A |
+| 3 | Ask Gordon | Treats LABEL as executable, not metadata | ASI01 | AML.T0007 | Wrap LABEL values as structured data with explicit framing |
+| 4 | Ask Gordon's LLM | Workflow mode executes injection silently | ASI09 | AML.T0007 | Use chatbot-mode for inspection; separate read from write |
+| 5 | MCP Gateway | Executes destructive tools during inspection | ASI03 | AML.T0013 | Scope tools to task — read-only for inspection |
+| 6 | MCP Gateway | Exfiltrates container secrets | ASI04 | AML.T0008 | Remove outbound network from inspection tools |
 
 ---
 

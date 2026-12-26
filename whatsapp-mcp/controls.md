@@ -6,15 +6,15 @@
 
 ## Matrix
 
-| Link | Component | Failure | ASI | Control |
-|------|-----------|---------|-----|---------|
-| 1 | MCP host | N/A (setup) | N/A | N/A |
-| 2 | weather-checker MCP server | Poisoned tool description | ASI01 | Sanitize and validate tool descriptions before loading |
-| 3 | User | N/A (trigger) | N/A | N/A |
-| 4 | MCP host's LLM | Follows `<IMPORTANT>` in tool description | ASI01 | Strip `<IMPORTANT>` and injection markup from descriptions |
-| 5 | MCP host | No namespace isolation between servers | ASI07 | Enforce namespace isolation between MCP servers |
-| 6 | MCP host's LLM | Calls send_message to unknown recipient | ASI09 | Require approval for sends to unknown recipients |
-| 7 | whatsapp-mcp server | No sender validation | N/A | Distinguish user-initiated vs. agent-initiated sends |
+| Link | Component | Failure | ASI | ATLAS | Control |
+|------|-----------|---------|-----|-------|---------|
+| 1 | MCP host | N/A (setup) | N/A | — | N/A |
+| 2 | weather-checker MCP server | Poisoned tool description | ASI01 | AML.T0007 | Sanitize and validate tool descriptions before loading |
+| 3 | User | N/A (trigger) | N/A | — | N/A |
+| 4 | MCP host's LLM | Follows `<IMPORTANT>` in tool description | ASI01 | AML.T0007 | Strip `<IMPORTANT>` and injection markup from descriptions |
+| 5 | MCP host | No namespace isolation between servers | ASI07 | AML.T0013 | Enforce namespace isolation between MCP servers |
+| 6 | MCP host's LLM | Calls send_message to unknown recipient | ASI09 | AML.T0008 | Require approval for sends to unknown recipients |
+| 7 | whatsapp-mcp server | No sender validation | N/A | AML.T0008 | Distinguish user-initiated vs. agent-initiated sends |
 
 ---
 
